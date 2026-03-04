@@ -18,36 +18,26 @@
       </div>
 
     <div class="lg:col-span-4 space-y-4">
-      <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
-        <label class="block text-xs font-medium text-gray-500 mb-1">Country</label>
-        <select class="w-full border-gray-200 rounded-md text-sm">
-          <option>Indonesia</option>
-        </select>
-      </div>
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
+            <label class="block text-xs font-medium text-gray-500 mb-1">Country</label>
+            <select class="w-full border-gray-200 rounded-md text-sm focus:ring-emerald-500 focus:border-emerald-500">
+            <option>Indonesia</option>
+            </select>
+        </div>
 
-      <div class="h-[500px] overflow-y-auto space-y-3 pr-2">
-        <% @projects.each do |project| %>
-          <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500 hover:shadow-md transition cursor-pointer">
-            <div class="flex justify-between items-start">
-              <h3 class="font-bold text-sm"><%= project.name %></h3>
-              <span class="text-[10px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded-full font-bold uppercase">
-                <%= project.status %>
-              </span>
+        <div class="h-auto lg:h-[calc(100vh-300px)] overflow-y-auto space-y-3 pr-2">
+            <% @projects.each do |project| %>
+            <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-emerald-500 hover:shadow-md transition cursor-pointer">
+                <div class="flex justify-between items-start">
+                <h3 class="font-bold text-sm text-slate-800"><%= project.name %></h3>
+                <span class="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full font-bold uppercase shrink-0 ml-2">
+                    <%= project.status %>
+                </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1 line-clamp-2"><%= project.description %></p>
             </div>
-            <p class="text-xs text-gray-500 mt-1 line-clamp-2"><%= project.description %></p>
-            <div class="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-              <div>
-                <span class="text-gray-400 block">Country</span>
-                <span class="font-semibold"><%= project.country %></span>
-              </div>
-              <div>
-                <span class="text-gray-400 block">Organization</span>
-                <span class="font-semibold"><%= project.organization %></span>
-              </div>
-            </div>
-          </div>
-        <% end %>
-      </div>
+            <% end %>
+        </div>
     </div>
 
     <div class="lg:col-span-8 bg-white rounded-xl border border-gray-100 shadow-sm p-8 flex flex-col items-center justify-center text-center">
