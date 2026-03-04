@@ -1,24 +1,99 @@
-# README
+# NbS Project Dashboard
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Dashboard untuk mengelola Nature-Based Solutions (NbS) projects, dilengkapi peta interaktif dan dokumentasi API.
 
-Things you may want to cover:
+---
 
-* Ruby version
+## Prasyarat / Requirements
 
-* System dependencies
+Pastikan sudah terinstal:
 
-* Configuration
+- **Ruby** 3.x
+- **Rails** 8.0.x
+- **PostgreSQL** dengan ekstensi **PostGIS**
+- **Node.js** & **Yarn**
+- **Foreman** (`gem install foreman`)
 
-* Database creation
+---
 
-* Database initialization
+## Setup Awal
 
-* How to run the test suite
+**1. Clone & install dependencies**
 
-* Services (job queues, cache servers, search engines, etc.)
+```bash
+git clone <repo-url>
+cd nbs_dashboard
+bundle install
+yarn install
+```
 
-* Deployment instructions
+**2. Setup database**
 
-* ...
+```bash
+bin/rails db:create
+bin/rails db:migrate
+bin/rails db:seed
+```
+
+> Pastikan PostgreSQL berjalan dan ekstensi PostGIS sudah aktif. Jalankan perintah ini di PostgreSQL jika belum:
+> ```sql
+> CREATE EXTENSION postgis;
+> ```
+
+---
+
+## Menjalankan Aplikasi
+
+```bash
+bin/dev
+```
+
+Aplikasi bisa diakses di **http://localhost:3000**
+
+---
+
+## Login
+
+Dashboard dilindungi password sederhana. Password diatur di:
+
+```ruby
+DASHBOARD_PASSWORD = "scene2024"
+```
+
+Ganti value tersebut sesuai kebutuhan.
+
+---
+
+## Dokumentasi API (Swagger)
+
+Swagger UI tersedia di: **http://localhost:3000/api-docs**
+
+Untuk regenerasi dokumentasi setelah mengubah spec:
+
+```bash
+rake rswag:specs:swaggerize
+```
+
+File hasil generate ada di `swagger/v1/swagger.json`.
+
+---
+
+## Struktur Singkat
+
+| Path | Keterangan |
+|------|-----------|
+| `/` | Dashboard utama dengan peta dan daftar project |
+| `/projects/:id` | Detail project |
+| `/projects/new` | Tambah project baru (perlu login) |
+| `/login` | Halaman login |
+| `/api/v1/projects` | REST API projects |
+| `/api-docs` | Swagger UI |
+
+---
+
+## Ganti Bahasa
+
+Klik tombol **EN** / **ID** di navbar untuk berganti bahasa. File terjemahan ada di:
+
+- `config/locales/en.yml` — Bahasa Inggris
+- `config/locales/id.yml` — Bahasa Indonesia
