@@ -1,0 +1,184 @@
+<%= form_with model: project, class: "space-y-6" do |f| %>
+  <% if project.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+      <p class="text-sm font-semibold text-red-700 mb-1"><%= project.errors.count %> error(s) found:</p>
+      <ul class="list-disc list-inside text-sm text-red-600 space-y-0.5">
+        <% project.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# Section: Basic Info %>
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
+    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-gray-100 pb-2">Basic Info</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <%= f.label :name, "Project Name *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :name, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none", placeholder: "e.g. Bandung Zoo Project" %>
+      </div>
+
+      <div>
+        <%= f.label :status, "Status *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.select :status,
+          options_for_select(["Active", "Completed", "On Hold", "Planned"], project.status),
+          { include_blank: "-- Select Status" },
+          class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+
+      <%# Country with searchable input %>
+      <div>
+        <%= f.label :country, "Country *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <div class="relative">
+          <input type="text"
+            id="country_search"
+            placeholder="Type to search country..."
+            autocomplete="off"
+            value="<%= project.country %>"
+            class="w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none"
+          >
+          <%= f.hidden_field :country, id: "country_value" %>
+          <ul id="country_dropdown"
+              class="hidden absolute z-50 w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-1 max-h-52 overflow-y-auto text-sm">
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <%= f.label :organization, "Organization *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :organization, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none", placeholder: "e.g. WCS Indonesia" %>
+      </div>
+
+      <div>
+        <%= f.label :organization_logo, "Organization Logo URL", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :organization_logo, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none", placeholder: "https://..." %>
+      </div>
+
+      <div>
+        <%= f.label :project_lead, "Project Lead", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :project_lead, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+    </div>
+
+    <div>
+      <%= f.label :description, "Description *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+      <%= f.text_area :description, rows: 3, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none resize-none" %>
+    </div>
+  </div>
+
+  <%# Section: Location %>
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
+    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-gray-100 pb-2">Location</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <%= label_tag "project[lat]", "Latitude *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= number_field_tag "project[lat]", project.lat, step: "any", class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none", placeholder: "e.g. -1.234" %>
+      </div>
+      <div>
+        <%= label_tag "project[lon]", "Longitude *", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= number_field_tag "project[lon]", project.lon, step: "any", class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none", placeholder: "e.g. 117.567" %>
+      </div>
+      <div>
+        <%= f.label :area_of_interest, "Area of Interest", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :area_of_interest, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+      <div>
+        <%= f.label :area_size, "Area Size (Ha)", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.number_field :area_size, step: "any", class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+    </div>
+  </div>
+
+  <%# Section: Project Details %>
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
+    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-gray-100 pb-2">Project Details</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <%= f.label :project_type, "Project Type", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :project_type, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+      <div>
+        <%= f.label :stage, "Stage / Maturity", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :stage, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+      <div>
+        <%= f.label :methodology, "Methodology", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :methodology, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+      <div>
+        <%= f.label :partners, "Partners", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_field :partners, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none" %>
+      </div>
+    </div>
+  </div>
+
+  <%# Section: Impact %>
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
+    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-gray-100 pb-2">Impact</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <%= f.label :climate_impact, "Climate Impact", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_area :climate_impact, rows: 3, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none resize-none" %>
+      </div>
+      <div>
+        <%= f.label :community_impact, "Community Impact", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_area :community_impact, rows: 3, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none resize-none" %>
+      </div>
+      <div>
+        <%= f.label :biodiversity_impact, "Biodiversity Impact", class: "block text-xs font-medium text-gray-500 mb-1" %>
+        <%= f.text_area :biodiversity_impact, rows: 3, class: "w-full border border-gray-200 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-emerald-300 focus:border-emerald-400 outline-none resize-none", placeholder: "Separate multiple with ; " %>
+      </div>
+    </div>
+  </div>
+
+  <%# Submit %>
+  <div class="flex items-center gap-3 justify-end">
+    <%= link_to "Cancel", root_path, class: "text-sm text-gray-500 hover:text-gray-700 px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 transition" %>
+    <%= f.submit project.new_record? ? "Create Project" : "Update Project",
+        class: "text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-6 py-2 rounded-lg transition cursor-pointer" %>
+  </div>
+<% end %>
+
+<%# Country search data + JS %>
+<script>
+  const COUNTRIES = <%= raw COUNTRIES.to_json %>;
+  const searchInput = document.getElementById('country_search');
+  const hiddenInput = document.getElementById('country_value');
+  const dropdown = document.getElementById('country_dropdown');
+
+  // Sync hidden field on load if value already set
+  hiddenInput.value = searchInput.value;
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.toLowerCase();
+    hiddenInput.value = searchInput.value;
+    const matches = q.length === 0 ? [] : COUNTRIES.filter(c => c.toLowerCase().includes(q)).slice(0, 10);
+    if (matches.length === 0) {
+      dropdown.classList.add('hidden');
+      return;
+    }
+    dropdown.innerHTML = matches.map(c =>
+      `<li class="px-3 py-2 hover:bg-emerald-50 cursor-pointer text-slate-700" data-value="${c}">${c}</li>`
+    ).join('');
+    dropdown.classList.remove('hidden');
+  });
+
+  dropdown.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    searchInput.value = li.dataset.value;
+    hiddenInput.value = li.dataset.value;
+    dropdown.classList.add('hidden');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+</script>
