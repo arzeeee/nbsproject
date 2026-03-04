@@ -1,0 +1,6 @@
+id:
+  dashboard:
+    title: "Proyek NbS di Asia Tenggara"
+    subtitle: "Menampilkan Proyek NbS di SEA yang dikelola oleh Anggota Koalisi SCeNe"
+    no_project_selected: "Tidak Ada Proyek yang Dipilih"
+    select_prompt: "Pilih proyek dari daftar untuk melihat detail"

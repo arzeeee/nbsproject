@@ -29,3 +29,8 @@
 
 en:
   hello: "Hello world"
+  dashboard:
+    title: "NbS Project in Southeast Asia"
+    subtitle: "Showing NbS Project in SEA that organized by SCeNe Coalition Members"
+    no_project_selected: "No Project is Selected"
+    select_prompt: "Select any Project on the list to preview the details"
