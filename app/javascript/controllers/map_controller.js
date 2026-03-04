@@ -10,47 +10,6 @@ import Point from 'ol/geom/Point';
 import { fromLonLat } from 'ol/proj';
 import { Style, Fill, Stroke, Circle, Icon, Text } from 'ol/style';
 
-function heatColor(t) {
-  if (t < 0.33) {
-    const s = t / 0.33;
-    return [Math.round(80 + 130 * s), Math.round(180 + 20 * s), 50];
-  } else if (t < 0.66) {
-    const s = (t - 0.33) / 0.33;
-    return [210, Math.round(200 - 80 * s), Math.round(50 - 20 * s)];
-  } else {
-    const s = (t - 0.66) / 0.34;
-    return [Math.round(210 + 45 * s), Math.round(120 - 80 * s), 20];
-  }
-}
-
-function makeGradientCanvas(count, maxCount) {
-  const t = Math.min(count / maxCount, 1);
-  const radius = Math.round(Math.min(15 + count * 0.7, 30));
-  const size = (radius + 3) * 2;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  const cx = size / 2;
-  const cy = size / 2;
-
-  const [r, g, b] = heatColor(t);
-  const grad = ctx.createRadialGradient(cx - radius * 0.25, cy - radius * 0.25, 0, cx, cy, radius);
-  grad.addColorStop(0, `rgba(${Math.min(r + 60, 255)}, ${Math.min(g + 50, 255)}, ${Math.min(b + 30, 255)}, 0.95)`);
-  grad.addColorStop(0.6, `rgba(${r}, ${g}, ${b}, 0.90)`);
-  grad.addColorStop(1, `rgba(${Math.max(r - 40, 0)}, ${Math.max(g - 40, 0)}, ${Math.max(b - 10, 0)}, 0.80)`);
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.fillStyle = grad;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  return canvas;
-}
-
 export default class extends Controller {
   static values = { projects: Array }
 
@@ -95,8 +54,6 @@ export default class extends Controller {
       countryMap[key].count += 1;
     });
 
-    const maxCount = Math.max(...Object.values(countryMap).map(d => d.count), 1);
-
     const countryFeatures = Object.entries(countryMap).map(([country, data]) => {
       const centroid = centroidLookup[country.toLowerCase()];
       const lat = centroid ? centroid.lat : data.fallbackLat / data.count;
@@ -112,19 +69,19 @@ export default class extends Controller {
       source: new VectorSource({ features: countryFeatures }),
       style: (feature) => {
         const count = feature.get('count');
-        const canvas = makeGradientCanvas(count, maxCount);
         const radius = Math.round(Math.min(15 + count * 0.7, 30));
+        const size = (radius + 4) * 2;
         return new Style({
           image: new Icon({
-            img: canvas,
-            imgSize: [canvas.width, canvas.height],
-            opacity: 1
+            src: '/country_projects.svg',
+            width: size,
+            height: size
           }),
           text: new Text({
             text: String(count),
             fill: new Fill({ color: '#fff' }),
             font: `bold ${radius > 18 ? 14 : 11}px sans-serif`,
-            stroke: new Stroke({ color: 'rgba(0,0,0,0.25)', width: 2 })
+            stroke: new Stroke({ color: 'rgba(0,0,0,0.3)', width: 2 })
           })
         });
       }
