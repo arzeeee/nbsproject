@@ -1,4 +1,12 @@
 class Project < ApplicationRecord
-  validates :name, presence: true
-  validates :status, presence: true
+  validates :name, :country, :organization, :status, :description, presence: true
+  validates :lonlat, presence: true
+
+  def lat
+    lonlat&.y
+  end
+
+  def lon
+    lonlat&.x
+  end
 end
