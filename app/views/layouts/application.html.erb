@@ -13,13 +13,89 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
   </head>
 
-  <body class="text-slate-900 font-sans">
+  <body class="text-slate-900 font-sans bg-gray-50">
+    <%# Navbar %>
+    <nav class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+        <%# Logo %>
+        <%= link_to root_path, class: "flex items-center gap-2 shrink-0" do %>
+          <%= image_tag '/scene.png', alt: 'SCeNe Coalition', class: 'h-8 w-auto' %>
+        <% end %>
+
+        <%# Desktop right side %>
+        <div class="hidden sm:flex items-center gap-2">
+          <%# Language switcher %>
+          <div class="flex items-center gap-1 border border-gray-200 rounded-lg px-1 py-0.5">
+            <%= link_to 'EN', set_locale_path('en'),
+                class: "text-xs font-semibold px-2 py-1 rounded-md transition #{I18n.locale == :en ? 'bg-emerald-500 text-white' : 'text-gray-500 hover:text-gray-800'}" %>
+            <%= link_to 'ID', set_locale_path('id'),
+                class: "text-xs font-semibold px-2 py-1 rounded-md transition #{I18n.locale == :id ? 'bg-emerald-500 text-white' : 'text-gray-500 hover:text-gray-800'}" %>
+          </div>
+
+          <% if logged_in? %>
+            <%= link_to new_project_path,
+                class: "inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-3 py-1.5 rounded-lg transition shadow-sm" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <%= t('nav.new_project') %>
+            <% end %>
+            <%= button_to t('nav.logout'), logout_path, method: :delete,
+                class: "text-sm font-medium text-gray-500 hover:text-gray-800 border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50 transition cursor-pointer" %>
+          <% else %>
+            <%= link_to t('nav.login'), login_path,
+                class: "inline-flex items-center gap-1.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-1.5 rounded-lg transition shadow-sm" %>
+          <% end %>
+        </div>
+
+        <%# Hamburger button (mobile only) %>
+        <button id="nav-hamburger" onclick="document.getElementById('nav-mobile-menu').classList.toggle('hidden')"
+          class="sm:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <%# Mobile dropdown menu %>
+      <div id="nav-mobile-menu" class="hidden sm:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-2">
+        <%# Language switcher %>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-gray-400 w-20">Language</span>
+          <div class="flex items-center gap-1 border border-gray-200 rounded-lg px-1 py-0.5">
+            <%= link_to 'EN', set_locale_path('en'),
+                class: "text-xs font-semibold px-2 py-1 rounded-md transition #{I18n.locale == :en ? 'bg-emerald-500 text-white' : 'text-gray-500'}" %>
+            <%= link_to 'ID', set_locale_path('id'),
+                class: "text-xs font-semibold px-2 py-1 rounded-md transition #{I18n.locale == :id ? 'bg-emerald-500 text-white' : 'text-gray-500'}" %>
+          </div>
+        </div>
+
+        <% if logged_in? %>
+          <%= link_to new_project_path,
+              class: "flex items-center gap-2 text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-3 py-2 rounded-lg transition w-full justify-center" do %>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <%= t('nav.new_project') %>
+          <% end %>
+          <%= button_to t('nav.logout'), logout_path, method: :delete,
+              class: "w-full text-sm font-medium text-gray-600 border border-gray-200 px-3 py-2 rounded-lg hover:bg-gray-50 transition cursor-pointer" %>
+        <% else %>
+          <%= link_to t('nav.login'), login_path,
+              class: "flex items-center justify-center text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-lg transition w-full" %>
+        <% end %>
+      </div>
+    </nav>
+
     <% if notice.present? %>
-      <div id="flash_notice" class="fixed top-4 right-4 z-50 bg-emerald-500 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg flex items-center gap-2">
+      <div id="flash_notice" class="fixed top-16 right-4 z-50 bg-emerald-500 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg flex items-center gap-2">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
         <%= notice %>
       </div>
       <script>setTimeout(() => document.getElementById('flash_notice')?.remove(), 3000)</script>
+    <% end %>
+    <% if alert.present? %>
+      <div id="flash_alert" class="fixed top-16 right-4 z-50 bg-red-500 text-white text-sm font-medium px-5 py-3 rounded-xl shadow-lg flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <%= alert %>
+      </div>
+      <script>setTimeout(() => document.getElementById('flash_alert')?.remove(), 3000)</script>
     <% end %>
     <%= yield %>
   </body>

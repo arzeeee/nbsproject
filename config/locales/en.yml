@@ -29,6 +29,21 @@
 
 en:
   hello: "Hello world"
+  nav:
+    new_project: "New Project"
+    login: "Log In"
+    logout: "Log Out"
+  sessions:
+    title: "Coalition Log In"
+    subtitle: "Input the password given by the secretariat to access the NbS project information in SEA organized by SCeNe Coalition Members."
+    password: "Password"
+    remember_me: "Remember me"
+    contact: "Contact Secretariat"
+    submit: "Log In"
+    login_success: "Welcome back!"
+    logout_success: "You have been logged out."
+    invalid_password: "Incorrect password. Please try again."
+    login_required: "Please log in to access this page."
   dashboard:
     title: "NbS Project in Southeast Asia"
     subtitle: "Showing NbS Project in SEA that organized by SCeNe Coalition Members"

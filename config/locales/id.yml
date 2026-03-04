@@ -1,4 +1,19 @@
 id:
+  nav:
+    new_project: "Proyek Baru"
+    login: "Log In"
+    logout: "Log Out"
+  sessions:
+    title: "Coalition Log In"
+    subtitle: "Masukkan kata sandi yang diberikan oleh sekretariat untuk mengakses informasi proyek NbS di SEA yang diselenggarakan oleh Anggota Koalisi SCeNe."
+    password: "Kata Sandi"
+    remember_me: "Remember me"
+    contact: "Hubungi Sekretariat"
+    submit: "Log In"
+    login_success: "Selamat datang kembali!"
+    logout_success: "Anda telah berhasil keluar."
+    invalid_password: "Kata sandi salah. Silakan coba lagi."
+    login_required: "Silakan masuk untuk mengakses halaman ini."
   dashboard:
     title: "Proyek NbS di Asia Tenggara"
     subtitle: "Menampilkan Proyek NbS di SEA yang dikelola oleh Anggota Koalisi SCeNe"

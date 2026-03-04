@@ -8,6 +8,11 @@ Rails.application.routes.draw do
     end
   end
 
+  get  'login',  to: 'sessions#new',     as: :login
+  post 'login',  to: 'sessions#create'
+  delete 'logout', to: 'sessions#destroy', as: :logout
+  get 'locale/:locale', to: 'application#set_locale', as: :set_locale
+
   get "up" => "rails/health#show", as: :rails_health_check
   root "dashboard#index"
   resources :projects
