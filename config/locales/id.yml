@@ -4,3 +4,35 @@ id:
     subtitle: "Menampilkan Proyek NbS di SEA yang dikelola oleh Anggota Koalisi SCeNe"
     no_project_selected: "Tidak Ada Proyek yang Dipilih"
     select_prompt: "Pilih proyek dari daftar untuk melihat detail"
+    new_project: "New Project"
+    filter:
+      country: "Negara"
+      organization: "Organisasi"
+      select_org: "--Pilih Org--"
+    project_card:
+      country: "Negara"
+      organization: "Organisasi"
+  projects:
+    new:
+      title: "Proyek Baru"
+      subtitle: "Isi detail di bawah untuk membuat proyek baru."
+    edit:
+      title: "Edit Proyek"
+    show:
+      edit: "Edit"
+      delete: "Hapus"
+      delete_confirm: "Hapus proyek ini?"
+      area_of_interest: "Area Peminatan"
+      area_size: "Ukuran Area Proyek"
+      description: "Deskripsi Proyek"
+      types_methodology: "Jenis dan Metodologi Proyek"
+      project_lead: "Ketua/Developer Proyek"
+      stage: "Tahap/Kematangan"
+      partners: "Partners"
+      climate_impact: "Dampak Iklim"
+      carbon_potential: "Potensi Karbon"
+      community_impact: "Dampak Masyarakat"
+      households: "Jumlah rumah tangga penerima manfaat"
+      biodiversity_impact: "Dampak Keanekaragaman Hayati"
+      species: "Spesies terancam punah/aman"
+      no_data: "Data tidak tersedia"

@@ -34,3 +34,35 @@ en:
     subtitle: "Showing NbS Project in SEA that organized by SCeNe Coalition Members"
     no_project_selected: "No Project is Selected"
     select_prompt: "Select any Project on the list to preview the details"
+    new_project: "New Project"
+    filter:
+      country: "Country"
+      organization: "Organization"
+      select_org: "--Select Org"
+    project_card:
+      country: "Country"
+      organization: "Organization"
+  projects:
+    new:
+      title: "New Project"
+      subtitle: "Fill in the details below to create a new project."
+    edit:
+      title: "Edit Project"
+    show:
+      edit: "Edit"
+      delete: "Delete"
+      delete_confirm: "Delete this project?"
+      area_of_interest: "Area of Interest"
+      area_size: "Project Area Size"
+      description: "Project Description"
+      types_methodology: "Project Types and Methodology"
+      project_lead: "Project Lead/Developer"
+      stage: "Stage/Maturity"
+      partners: "Partners"
+      climate_impact: "Climate Impact"
+      carbon_potential: "Carbon Potential"
+      community_impact: "Community Impact"
+      households: "Number of households beneficiaries"
+      biodiversity_impact: "Biodiversity Impact"
+      species: "Key threatened/endangered species"
+      no_data: "No data"
