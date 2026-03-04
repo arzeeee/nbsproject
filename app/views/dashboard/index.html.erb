@@ -23,31 +23,29 @@
 
     <%# Project List Panel %>
     <div class="lg:col-span-4 space-y-4">
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-gray-500 mb-1">Country</label>
-              <select class="w-full border border-gray-200 rounded-md text-sm focus:ring-emerald-500 focus:border-emerald-500 py-1.5 px-2">
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 space-y-3">
+            <div class="flex items-center gap-3">
+              <label class="text-xs font-medium text-gray-500 w-24 shrink-0">Country</label>
+              <select class="flex-1 border border-emerald-200 rounded-md text-sm focus:ring-slate-400 focus:border-slate-400 py-1.5 px-2">
                 <option>Indonesia</option>
               </select>
             </div>
-            <div>
-              <label class="block text-xs font-medium text-gray-500 mb-1">Organization</label>
-              <select class="w-full border border-gray-200 rounded-md text-sm focus:ring-emerald-500 focus:border-emerald-500 py-1.5 px-2">
+            <div class="flex items-center gap-3">
+              <label class="text-xs font-medium text-gray-500 w-24 shrink-0">Organization</label>
+              <select class="flex-1 border border-emerald-200 rounded-md text-sm focus:ring-slate-400 focus:border-slate-400 py-1.5 px-2">
                 <option value="">--Select Org</option>
                 <% @projects.map(&:organization).uniq.each do |org| %>
                   <option><%= org %></option>
                 <% end %>
               </select>
             </div>
-          </div>
         </div>
 
-        <div class="h-auto lg:h-[calc(100vh-340px)] overflow-y-auto space-y-3 pr-1">
+        <div class="h-auto lg:h-[calc(100vh-340px)] overflow-y-auto space-y-3">
             <% @projects.each do |project| %>
                 <%= link_to project_path(project),
                       data: { turbo_frame: :project_detail },
-                      class: "block bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer" do %>
+                      class: "block bg-gray-50 p-4 rounded-xl border border-gray-100 shadow-sm hover:border-slate-300 hover:shadow-md transition-all cursor-pointer" do %>
                     <div class="flex justify-between items-start mb-1">
                         <h3 class="font-bold text-sm text-slate-800"><%= project.name %></h3>
                         <span class="text-[9px] px-2 py-0.5 bg-blue-50 text-blue-500 rounded font-bold uppercase tracking-wider shrink-0 ml-2">
@@ -75,7 +73,7 @@
     </div>
 
     <%# Project Detail Panel (Turbo Frame) %>
-    <%= turbo_frame_tag :project_detail, class: "lg:col-span-8 bg-white rounded-xl border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center min-h-[400px]" do %>
+    <%= turbo_frame_tag :project_detail, class: "lg:col-span-8 bg-gray-50 rounded-xl border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center min-h-[400px]" do %>
       <div class="max-w-xs">
         <img src="/noproject.png" alt="No project selected" class="mx-auto w-48 opacity-80">
         <h2 class="text-xl font-bold mt-4"><%= t('dashboard.no_project_selected') %></h2>
