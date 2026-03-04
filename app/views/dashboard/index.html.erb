@@ -14,8 +14,11 @@
 
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <div class="lg:col-span-12 h-64 sm:h-96 bg-blue-100 rounded-xl overflow-hidden shadow-sm relative">
-      <div id="map" class="h-full w-full"></div>
-      </div>
+    <div id="map" 
+        class="h-full w-full" 
+        data-controller="map"
+        data-map-projects-value="<%= @projects.map { |p| { id: p.id, name: p.name, lat: p.lonlat.y, lon: p.lonlat.x } }.to_json %>">
+    </div>
 
     <div class="lg:col-span-4 space-y-4">
         <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
