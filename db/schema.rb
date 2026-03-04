@@ -31,9 +31,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_04_120000) do
     t.string "project_lead"
     t.string "stage"
     t.text "partners"
-    t.string "carbon_potential"
-    t.string "num_households"
-    t.text "threatened_species"
+    t.string "climate_impact"
+    t.string "community_impact"
+    t.string "biodiversity_impact"
     t.string "organization_logo"
     t.index ["lonlat"], name: "index_projects_on_lonlat", using: :gist
   end

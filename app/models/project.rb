@@ -10,8 +10,8 @@ class Project < ApplicationRecord
     lonlat&.x
   end
 
-  def threatened_species_list
-    return [] if threatened_species.blank?
-    threatened_species.split(";").map(&:strip)
+  def biodiversity_impact_list
+    return [] if biodiversity_impact.blank?
+    biodiversity_impact.split(";").map(&:strip)
   end
 end

@@ -24,8 +24,8 @@ class ProjectsController < ApplicationController
       :name, :country, :organization, :organization_logo,
       :status, :description, :area_of_interest, :area_size,
       :project_type, :project_lead, :stage, :partners,
-      :methodology, :carbon_potential, :num_households,
-      :threatened_species, :lonlat
+      :methodology, :climate_impact, :community_impact,
+      :biodiversity_impact, :lonlat
     )
   end
 end
