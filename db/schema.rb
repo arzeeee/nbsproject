@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_04_075611) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_04_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -25,6 +25,16 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_04_075611) do
     t.geography "lonlat", limit: {:srid=>4326, :type=>"st_point", :geographic=>true}
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "area_of_interest"
+    t.decimal "area_size", precision: 10, scale: 3
+    t.string "project_type"
+    t.string "project_lead"
+    t.string "stage"
+    t.text "partners"
+    t.string "carbon_potential"
+    t.string "num_households"
+    t.text "threatened_species"
+    t.string "organization_logo"
     t.index ["lonlat"], name: "index_projects_on_lonlat", using: :gist
   end
 end
