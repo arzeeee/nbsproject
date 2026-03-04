@@ -6,7 +6,6 @@ class ProjectsController < ApplicationController
 
   def show
     @project = Project.find(params[:id])
-    render json: @project
   end
 
   def create
@@ -22,9 +21,11 @@ class ProjectsController < ApplicationController
 
   def project_params
     params.require(:project).permit(
-      :name, :country, :organization, :status, :description, 
-      :area_size, :stage, :classification, :methodology, 
-      :carbon_potential, :impact_beneficiaries, :lonlat
+      :name, :country, :organization, :organization_logo,
+      :status, :description, :area_of_interest, :area_size,
+      :project_type, :project_lead, :stage, :partners,
+      :methodology, :carbon_potential, :num_households,
+      :threatened_species, :lonlat
     )
   end
 end

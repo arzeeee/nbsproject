@@ -9,4 +9,9 @@ class Project < ApplicationRecord
   def lon
     lonlat&.x
   end
+
+  def threatened_species_list
+    return [] if threatened_species.blank?
+    threatened_species.split(";").map(&:strip)
+  end
 end

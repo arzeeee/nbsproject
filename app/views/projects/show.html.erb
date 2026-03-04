@@ -1,0 +1,133 @@
+<%= turbo_frame_tag :project_detail do %>
+  <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 h-full overflow-y-auto">
+
+    <%# Header %>
+    <div class="flex items-start justify-between mb-4">
+      <div class="flex-1 pr-4">
+        <h2 class="text-xl font-bold text-slate-900"><%= @project.name %></h2>
+        <span class="inline-block mt-1 text-[10px] px-2 py-0.5 bg-blue-50 text-blue-500 rounded font-bold uppercase tracking-wider">
+          <%= @project.status %>
+        </span>
+      </div>
+      <% if @project.organization_logo.present? %>
+        <img src="<%= @project.organization_logo %>" alt="<%= @project.organization %>" class="h-12 object-contain">
+      <% else %>
+        <div class="text-right">
+          <p class="text-xs font-bold text-slate-700"><%= @project.organization %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <%# Area Info %>
+    <div class="grid grid-cols-2 gap-4 mb-5 pb-4 border-b border-gray-100">
+      <% if @project.area_of_interest.present? %>
+        <div>
+          <p class="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Area of Interest</p>
+          <p class="text-sm font-semibold text-slate-800"><%= @project.area_of_interest %></p>
+        </div>
+      <% end %>
+      <% if @project.area_size.present? %>
+        <div>
+          <p class="text-[10px] text-gray-400 uppercase tracking-wider mb-0.5">Project Area Size</p>
+          <p class="text-sm font-semibold text-slate-800">
+            <%= number_with_delimiter(@project.area_size, delimiter: '.', separator: ',') %> Ha
+          </p>
+        </div>
+      <% end %>
+    </div>
+
+    <%# Description %>
+    <div class="mb-4">
+      <p class="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Project Description</p>
+      <p class="text-xs text-slate-600 leading-relaxed"><%= @project.description %></p>
+    </div>
+
+    <%# Details Table %>
+    <table class="w-full text-xs mb-5">
+      <tbody class="divide-y divide-gray-50">
+        <% if @project.project_type.present? || @project.methodology.present? %>
+          <tr>
+            <td class="py-2 text-gray-400 w-44">Project Types and Methodology</td>
+            <td class="py-2 font-medium text-slate-700">
+              <%= [@project.project_type, @project.methodology].compact_blank.join(' / ') %>
+            </td>
+          </tr>
+        <% end %>
+        <% if @project.project_lead.present? %>
+          <tr>
+            <td class="py-2 text-gray-400">Project Lead/Developer</td>
+            <td class="py-2 font-medium text-slate-700"><%= @project.project_lead %></td>
+          </tr>
+        <% end %>
+        <% if @project.stage.present? %>
+          <tr>
+            <td class="py-2 text-gray-400">Stage/Maturity</td>
+            <td class="py-2 font-medium text-slate-700"><%= @project.stage %></td>
+          </tr>
+        <% end %>
+        <% if @project.partners.present? %>
+          <tr>
+            <td class="py-2 text-gray-400">Partners</td>
+            <td class="py-2 font-medium text-slate-700"><%= @project.partners %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <%# Impact Grid %>
+    <div class="grid grid-cols-3 gap-3">
+      <%# Climate Impact %>
+      <div class="bg-gray-50 rounded-lg p-3">
+        <div class="flex items-center gap-1.5 mb-2">
+          <svg class="w-4 h-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+          </svg>
+          <p class="text-[10px] font-bold text-slate-700">Climate Impact</p>
+        </div>
+        <% if @project.carbon_potential.present? %>
+          <p class="text-[9px] text-gray-400 mb-0.5">Carbon Potential</p>
+          <p class="text-xs text-slate-600"><%= @project.carbon_potential %></p>
+        <% else %>
+          <p class="text-[10px] text-gray-400 italic">No data</p>
+        <% end %>
+      </div>
+
+      <%# Community Impact %>
+      <div class="bg-gray-50 rounded-lg p-3">
+        <div class="flex items-center gap-1.5 mb-2">
+          <svg class="w-4 h-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <p class="text-[10px] font-bold text-slate-700">Community Impact</p>
+        </div>
+        <% if @project.num_households.present? %>
+          <p class="text-[9px] text-gray-400 mb-0.5">Number of households beneficiaries</p>
+          <p class="text-xs text-slate-600"><%= @project.num_households %></p>
+        <% else %>
+          <p class="text-[10px] text-gray-400 italic">No data</p>
+        <% end %>
+      </div>
+
+      <%# Biodiversity Impact %>
+      <div class="bg-gray-50 rounded-lg p-3">
+        <div class="flex items-center gap-1.5 mb-2">
+          <svg class="w-4 h-4 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+          </svg>
+          <p class="text-[10px] font-bold text-slate-700">Biodiversity Impact</p>
+        </div>
+        <% if @project.threatened_species_list.any? %>
+          <p class="text-[9px] text-gray-400 mb-1">Key threatened/endangered species</p>
+          <ul class="space-y-0.5">
+            <% @project.threatened_species_list.first(5).each do |species| %>
+              <li class="text-[10px] text-slate-600 before:content-['•'] before:mr-1 before:text-yellow-400"><%= species %></li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-[10px] text-gray-400 italic">No data</p>
+        <% end %>
+      </div>
+    </div>
+
+  </div>
+<% end %>

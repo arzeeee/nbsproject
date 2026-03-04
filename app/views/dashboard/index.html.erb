@@ -21,48 +21,66 @@
         </div>
     </div>
 
+    <%# Project List Panel %>
     <div class="lg:col-span-4 space-y-4">
         <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
-            <label class="block text-xs font-medium text-gray-500 mb-1">Country</label>
-            <select class="w-full border-gray-200 rounded-md text-sm focus:ring-emerald-500 focus:border-emerald-500">
-            <option>Indonesia</option>
-            </select>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-gray-500 mb-1">Country</label>
+              <select class="w-full border border-gray-200 rounded-md text-sm focus:ring-emerald-500 focus:border-emerald-500 py-1.5 px-2">
+                <option>Indonesia</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-500 mb-1">Organization</label>
+              <select class="w-full border border-gray-200 rounded-md text-sm focus:ring-emerald-500 focus:border-emerald-500 py-1.5 px-2">
+                <option value="">--Select Org</option>
+                <% @projects.map(&:organization).uniq.each do |org| %>
+                  <option><%= org %></option>
+                <% end %>
+              </select>
+            </div>
+          </div>
         </div>
 
-        <div class="h-auto lg:h-[calc(100vh-300px)] overflow-y-auto space-y-3 pr-2">
+        <div class="h-auto lg:h-[calc(100vh-340px)] overflow-y-auto space-y-3 pr-1">
             <% @projects.each do |project| %>
-                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm relative mb-3">
-                    <div class="flex justify-between items-start mb-2">
+                <%= link_to project_path(project),
+                      data: { turbo_frame: :project_detail },
+                      class: "block bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:border-emerald-300 hover:shadow-md transition-all cursor-pointer" do %>
+                    <div class="flex justify-between items-start mb-1">
                         <h3 class="font-bold text-sm text-slate-800"><%= project.name %></h3>
-                        <span class="text-[9px] px-2 py-0.5 bg-blue-50 text-blue-500 rounded font-bold uppercase tracking-wider">
-                        <%= project.status %>
+                        <span class="text-[9px] px-2 py-0.5 bg-blue-50 text-blue-500 rounded font-bold uppercase tracking-wider shrink-0 ml-2">
+                          <%= project.status %>
                         </span>
                     </div>
                     
-                    <p class="text-[11px] text-gray-400 mb-3 italic">
+                    <p class="text-[11px] text-gray-400 mb-2 italic line-clamp-2">
                         <%= project.description %>
                     </p>
                     
-                    <div class="space-y-1">
+                    <div class="space-y-0.5">
                         <div class="flex text-[11px]">
-                            <span class="text-gray-400 w-20">Country</span>
+                            <span class="text-gray-400 w-20 shrink-0">Country</span>
                             <span class="font-bold text-slate-700"><%= project.country %></span>
                         </div>
                         <div class="flex text-[11px]">
-                            <span class="text-gray-400 w-20">Organization</span>
+                            <span class="text-gray-400 w-20 shrink-0">Organization</span>
                             <span class="font-bold text-slate-700"><%= project.organization %></span>
                         </div>
                     </div>
-                </div>
+                <% end %>
             <% end %>
         </div>
     </div>
 
-    <div class="lg:col-span-8 bg-white rounded-xl border border-gray-100 shadow-sm p-8 flex flex-col items-center justify-center text-center">
+    <%# Project Detail Panel (Turbo Frame) %>
+    <%= turbo_frame_tag :project_detail, class: "lg:col-span-8 bg-white rounded-xl border border-gray-100 shadow-sm flex flex-col items-center justify-center text-center min-h-[400px]" do %>
       <div class="max-w-xs">
-        <h2 class="text-xl font-bold mt-6"><%= t('dashboard.no_project_selected') %></h2>
+        <img src="/noproject.png" alt="No project selected" class="mx-auto w-48 opacity-80">
+        <h2 class="text-xl font-bold mt-4"><%= t('dashboard.no_project_selected') %></h2>
         <p class="text-sm text-gray-500 mt-2"><%= t('dashboard.select_prompt') %></p>
       </div>
-    </div>
+    <% end %>
   </div>
 </div>
